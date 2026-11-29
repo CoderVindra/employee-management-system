@@ -1,0 +1,2 @@
+EMPLOYEE_LIST_CACHE_KEY = "employees:list"
+EMPLOYEE_CACHE_TIMEOUT = 300  # 5 minutes

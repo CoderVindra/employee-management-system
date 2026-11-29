@@ -1,0 +1,41 @@
+name: Django CI - Run Tests
+
+# When should this workflow execute
+on:
+  push:
+    branches:
+      - main
+  
+  pull_request:
+    branches:
+      - main
+
+# What task should github perform
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Download project code
+      - name: Checkout repository
+        uses: action/checkout@v7
+
+      # Step 2: Install python
+      - name: Set up python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      
+      # Step 3: Install project dependencies
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Step 4: Check Django Configuration
+      - name: Django system check
+        run: python manage.py check
+
+      # Step 5: Run Tests
+      - name: Run Tests
+        run: python manage.py test
